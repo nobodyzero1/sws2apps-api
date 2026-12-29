@@ -8,6 +8,9 @@ const trustedApplicationOrigins = new Set([
 	'https://console.sws2apps.com',
 	'https://dev-console.sws2apps.com',
 	'https://cpe-sws.firebaseapp.com',
+	'https://organized-plus.web.app',
+'https://organized-plus.firebaseapp.com',
+
 ]);
 
 const crossOriginPublicPaths = new Set(['/app-version', '/api/public/source-material']);
