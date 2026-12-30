@@ -1,4 +1,4 @@
-import express from 'express';
+import express, { NextFunction, Request, Response } from 'express';
 import { body, query } from 'express-validator';
 import { requireAuthenticatedSession } from '#http/middleware/session-authentication.middleware.js';
 import { validateRequest } from '#http/validation-errors.js';
@@ -31,6 +31,13 @@ congregationRouter.get(
 
 congregationRouter.put(
 	'/',
+	(_req: Request, res: Response, next: NextFunction) => {
+		if (process.env.ALLOW_NEW_CONGREGATION === 'false') {
+			res.status(403).json({ message: 'error_api_congregation-creation-disabled' });
+			return;
+		}
+		next();
+	},
 	body('country_code').isString().notEmpty(),
 	body('country_guid').isString().notEmpty(),
 	body('cong_name').isString().notEmpty(),
